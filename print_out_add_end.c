@@ -1,6 +1,14 @@
 #include "header.h"
 void print_out_add_end(lms *p)
 {
+    if(p == NULL)
+    {   
+        printf("\n\t\t\tNo book records found in the library!\n");
+        printf("\n\t\t\tReturning to the Main Menu...\n");
+        sleep(2);
+        return;
+    }
+
     char ch;
     display_switch(7);
 
