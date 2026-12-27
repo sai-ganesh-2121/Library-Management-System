@@ -1,22 +1,29 @@
 #include "header.h"
 void remove_book(lms **p)
 {
+   if((*p) == NULL)
+    {   
+        printf("\n\t\t\tNo book records found in the library!\n");
+        printf("\n\t\t\tReturning to the Main Menu...\n");
+        sleep(4);
+        return;
+    }
    system("clear");
    printf("\n\t\t\t|-----------------------------------------|\n");
    printf("\t\t\t|             Remove Book Details         |\n");
     int i = find((*p));
 
-    if(i < 0) // find funcation return -1  to Back to the main menu
+    if(i < 0) // find function returns -1  to go back to the main menu
     {
         return;
     }
-    else if(i > 0)//find funcation the node and now remove the node
+    else if(i > 0)//find function found the node and now remove the node
    {   
        lms *temp = (*p);
 
        while(temp != 0)
        {
-        /******************fing the node send by the find void and removing the node **************/   
+        /******************fing the node sent by the find void and removing the node **************/   
            if(temp->bookid == i)
            {
                if(temp == (*p))
@@ -42,10 +49,10 @@ void remove_book(lms **p)
        }
     
    }   
-   /*************************************end of the positive vlue send void find funcation*****************************************/
+   /*************************************end of the positive value send void find funcation*****************************************/
 
-   /**************************************the bookid or name is not found go back to menue****************************************/
-   else// find retur zero mean ont found
+   /**************************************the bookid or name is not found; go back to menue****************************************/
+   else// find return zero means not found
    {   
        return ;
    }   
