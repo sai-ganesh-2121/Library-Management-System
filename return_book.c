@@ -25,7 +25,7 @@ do{
     if(scanf("%d", &userid) != 1)
     {
     while(getchar() != '\n');
-    printf("\n\t\t\tInvalid Book ID!\n");
+    printf("\n\t\t\tInvalid User ID!\n");
     continue;
     }
 
@@ -45,7 +45,7 @@ do{
     if(temp == NULL)
     {
         printf("\n\t\t\tIssued book record not found!\n");
-        rprintf("\n\t\t\tReturning to the Main Menu...\n");
+        printf("\n\t\t\tReturning to the Main Menu...\n");
         sleep(3);
         return;
     }
