@@ -4,10 +4,12 @@ void return_book(lms **p, ls **q)
     int bookid, userid;
     char ch;
     if(*q == NULL)
-    {
-        printf("\n\t\t\tNo issued book records found!\n");
+    {   
+        printf("\n\t\t\tNo book records found in the library!\n");
+        printf("\n\t\t\tReturning to the Main Menu...\n");
+        sleep(4);
         return;
-    }
+    } 
     
 do{
     system("clear");
