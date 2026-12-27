@@ -4,10 +4,12 @@ void issue(lms **p,ls **q)
 {
     int count=0;
     if((*p) == NULL)
-    {
+    {   
         printf("\n\t\t\tNo book records found in the library!\n");
+        printf("\n\t\t\tReturning to the Main Menu...\n");
+        sleep(4);
         return;
-    }
+    } 
         int i = search_book((*p));
         if(i == 0)
         {
