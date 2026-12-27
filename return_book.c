@@ -14,10 +14,20 @@ void return_book(lms **p, ls **q)
 do{
     system("clear");
     printf("\n\t\t\tEnter Book ID : ");
-    scanf("%d", &bookid);
+    if(scanf("%d", &bookid) != 1)
+    {
+    while(getchar() != '\n');
+    printf("\n\t\t\tInvalid Book ID!\n");
+    continue;
+    }
 
     printf("\n\t\t\tEnter User ID : ");
-    scanf("%d", &userid);
+    if(scanf("%d", &userid) != 1)
+    {
+    while(getchar() != '\n');
+    printf("\n\t\t\tInvalid Book ID!\n");
+    continue;
+    }
 
     /* Search issued book */
     ls *temp = *q;
@@ -35,6 +45,8 @@ do{
     if(temp == NULL)
     {
         printf("\n\t\t\tIssued book record not found!\n");
+        rprintf("\n\t\t\tReturning to the Main Menu...\n");
+        sleep(3);
         return;
     }
 
@@ -52,6 +64,8 @@ do{
     if(book == NULL)
     {
         printf("\n\t\t\tBook record not found in library!\n");
+        printf("\n\t\t\tReturning to the Main Menu...\n");
+        sleep(3);
         return;
     }
 
