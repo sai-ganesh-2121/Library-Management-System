@@ -5,7 +5,7 @@ void remove_book(lms **p)
     {   
         printf("\n\t\t\tNo book records found in the library!\n");
         printf("\n\t\t\tReturning to the Main Menu...\n");
-        sleep(4);
+        sleep(2);
         return;
     }
    system("clear");
