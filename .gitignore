@@ -1,0 +1,8 @@
+*.o
+*.swp
+*.swo
+a.out
+outfile
+library_management_system
+main.data
+issue.data
