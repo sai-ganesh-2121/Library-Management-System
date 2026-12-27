@@ -1,6 +1,13 @@
 #include "header.h"
 void updata_book(lms **p)
 {
+    if((*p) == NULL)
+    {   
+        printf("\n\t\t\tNo book records found in the library!\n");
+        printf("\n\t\t\tReturning to the Main Menu...\n");
+        sleep(2);
+        return;
+    }
    system("clear");
    printf("\n\t\t\t|-----------------------------------------|\n");
    printf("\t\t\t|            Update Book Details          |\n");
@@ -15,7 +22,7 @@ void updata_book(lms **p)
 
        while(temp != 0)
        {
-        /******************fing the node send by the find void **************/   
+        /******************fing the node sent by the find void **************/   
            if(temp->bookid == i)
            {
                while(1)
@@ -51,7 +58,12 @@ void updata_book(lms **p)
                          case 'c':
                          case 'C':
                          printf("\n\t\t\tEnter New Book Quantity: ");
-                         scanf("%d", &temp->quantity);
+                            if(scanf("%d", &temp->quantity) != 1)
+                           {
+                            while(getchar() != '\n');
+                            printf("\n\t\t\tInvalid quantity!\n");
+                            continue;
+                           }
                          printf("\n\t\t\tBook Quantity updated successfully!\n");
                          sleep(3);
                           return;
@@ -75,9 +87,6 @@ void updata_book(lms **p)
        }
        
    }
-   /*************************************end of the positive vlue send void find funcation*****************************************/
-
-   /**************************************the bookid or name is not found go back to menue****************************************/
    else//finf funcation return 0 so not found nad return to main menu
    {
        return ;
