@@ -1,9 +1,16 @@
 #include "header.h"
 int search_book(lms *p)
 {
-    /*****************if the found send book id*************************/
-    /****************if book is not found send zero********************/
-    /****************if want to return to main send negative value****/
+    if(p == NULL)
+    {   
+        printf("\n\t\t\tNo book records found in the library!\n");
+        printf("\n\t\t\tReturning to the Main Menu...\n");
+        sleep(4);
+        return -1;
+    }
+    /*****************if the book is found, send book id*************************/
+    /****************if book is not found, send zero********************/
+    /****************if want to return to main, send a negative value****/
     char ch;
     display_switch(10);
     scanf(" %c",&ch);
@@ -12,7 +19,12 @@ int search_book(lms *p)
     {
         int i;
         printf("\n\t\t\tEnter Book ID to: ");
-        scanf("%d", &i);
+        if(scanf("%d", &i) != 1)
+        {
+            while(getchar() != '\n');
+            printf("\n\t\t\tInvalid integer! Please enter a valid integer.\n");
+            return 0;
+        }
         printf("\n\t\t\tChecking Book ID in our records...\n");
         sleep(3);
         while(temp != 0)
@@ -28,7 +40,6 @@ int search_book(lms *p)
         }
        
        printf("\n\t\t\tBook ID not found in our records!\n");
-       printf("\n\t\t\tReturning to the Main Menu...\n");
         sleep(4);
         return 0;
     }
@@ -51,7 +62,6 @@ int search_book(lms *p)
            temp = temp->next;
         }
         printf("\n\t\t\tBook Title not found in our records!\n");
-       printf("\n\t\t\tReturning to the Main Menu...\n");
         sleep(4);
         return 0;
     }
@@ -74,7 +84,6 @@ int search_book(lms *p)
            temp = temp->next;
         }
         printf("\n\t\t\tBook Author not found in our records!\n");
-       printf("\n\t\t\tReturning to the Main Menu...\n");
         sleep(4);
         return 0;
 
